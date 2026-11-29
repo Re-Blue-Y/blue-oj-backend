@@ -1,5 +1,7 @@
 package com.blue.blueojbackend.common;
 
+import com.blue.blueojbackend.domain.vo.UserVO;
+
 /**
  * 统一响应构造工具。
  */

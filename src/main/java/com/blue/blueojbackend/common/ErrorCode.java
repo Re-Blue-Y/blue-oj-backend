@@ -20,6 +20,7 @@ public enum ErrorCode {
     OPERATION_ERROR(50001, "操作失败"),
     USER_ACCOUNT_EXISTS(40000, "登录账号已经存在"),
     USER_LOGIN_ERROR(40001, "账号或密码错误"),
+    NOT_FOUND_USER(40400, "找不到对应的用户"),
     API_REQUEST_ERROR(50010, "接口调用失败");
 
     /**

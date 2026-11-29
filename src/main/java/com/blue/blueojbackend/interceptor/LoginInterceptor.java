@@ -17,7 +17,11 @@ import org.springframework.util.StringUtils;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
- * Bearer JWT 登录拦截器。
+ * Bearer JWT 认证拦截器。
+ *
+ * <p>未携带登录凭证时按匿名请求放行；携带凭证时负责完成 JWT、
+ * 黑名单和认证版本校验，并将当前用户写入 {@link UserContext}。
+ * 接口是否要求登录或管理员权限由 AOP 注解决定。</p>
  */
 @Component
 @RequiredArgsConstructor
@@ -40,7 +44,13 @@ public class LoginInterceptor implements HandlerInterceptor {
         if (HttpMethod.OPTIONS.matches(request.getMethod())) {
             return true;
         }
-        String token = resolveToken(request.getHeader(HttpHeaders.AUTHORIZATION));
+
+        String authorization = request.getHeader(HttpHeaders.AUTHORIZATION);
+        if (!StringUtils.hasText(authorization)) {
+            return true;
+        }
+
+        String token = resolveToken(authorization);
         LoginUser loginUser = jwtService.parseAndValidate(token);
         if (tokenBlacklistService.contains(loginUser.tokenId())) {
             throw new BusinessException(ErrorCode.NOT_LOGIN_ERROR, "登录凭证已失效");
