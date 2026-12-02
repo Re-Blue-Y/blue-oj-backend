@@ -1,6 +1,6 @@
 package com.blue.blueojbackend.domain.vo;
 
-import com.blue.blueojbackend.common.UserRole;
+import com.blue.blueojbackend.common.enums.UserRole;
 import com.blue.blueojbackend.domain.entity.User;
 import lombok.Data;
 

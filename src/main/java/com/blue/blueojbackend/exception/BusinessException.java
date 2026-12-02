@@ -1,6 +1,6 @@
 package com.blue.blueojbackend.exception;
 
-import com.blue.blueojbackend.common.ErrorCode;
+import com.blue.blueojbackend.common.enums.ErrorCode;
 
 /**
  * 项目业务异常。

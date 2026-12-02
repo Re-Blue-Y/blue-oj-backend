@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.blue.blueojbackend.mapper.QuestionTagRelationMapper">
+
+    <select id="selectQuestionIdsByTagNames" resultType="java.lang.Long">
+        SELECT relation.questionId
+        FROM question_tag_relation relation
+        INNER JOIN question_tag tag ON tag.id = relation.tagId
+        WHERE tag.status = 1
+        AND tag.name IN
+        <foreach collection="tagNames" item="tagName" open="(" separator="," close=")">
+            #{tagName}
+        </foreach>
+        GROUP BY relation.questionId
+        HAVING COUNT(DISTINCT tag.id) = #{tagCount}
+    </select>
+</mapper>

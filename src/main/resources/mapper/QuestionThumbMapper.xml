@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.blue.blueojbackend.mapper.QuestionThumbMapper">
+
+    <!--原子增加题目的点赞数量-->
+    <update id="increaseQuestionThumbNum">
+        update question
+        set thumbNum = thumbNum + 1
+        where id = #{questionId}
+          and isDelete = 0
+    </update>
+<!--    原子扣减题目的点赞数量  -->
+    <update id="decreaseQuestionThumbNum">
+        update question
+        set thumbNum = thumbNum - 1
+        where id = #{questionId}
+          and thumbNum > 0
+          and isDelete = 0
+    </update>
+</mapper>

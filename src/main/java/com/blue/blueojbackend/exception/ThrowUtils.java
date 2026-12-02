@@ -1,6 +1,6 @@
 package com.blue.blueojbackend.exception;
 
-import com.blue.blueojbackend.common.ErrorCode;
+import com.blue.blueojbackend.common.enums.ErrorCode;
 
 /**
  * 条件抛异常工具。

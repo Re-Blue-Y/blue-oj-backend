@@ -4,7 +4,7 @@ import com.baomidou.mybatisplus.core.conditions.Wrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.blue.blueojbackend.auth.AuthVersionService;
 import com.blue.blueojbackend.auth.JwtService;
-import com.blue.blueojbackend.common.UserRole;
+import com.blue.blueojbackend.common.enums.UserRole;
 import com.blue.blueojbackend.domain.dto.UserPageRequest;
 import com.blue.blueojbackend.domain.dto.UserRequest;
 import com.blue.blueojbackend.domain.entity.User;

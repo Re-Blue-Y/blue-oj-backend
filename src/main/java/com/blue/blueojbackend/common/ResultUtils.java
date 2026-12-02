@@ -1,6 +1,6 @@
 package com.blue.blueojbackend.common;
 
-import com.blue.blueojbackend.domain.vo.UserVO;
+import com.blue.blueojbackend.common.enums.ErrorCode;
 
 /**
  * 统一响应构造工具。

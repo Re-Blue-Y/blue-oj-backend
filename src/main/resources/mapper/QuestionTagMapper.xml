@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.blue.blueojbackend.mapper.QuestionTagMapper">
+    <select id="getAllTagNamesOfOneQuestion" resultType="string">
+        select name
+        from `question_tag`
+        where id in (select tagId
+                     from question_tag_relation as qtr
+                     where #{questionId} = qtr.questionId)
+    </select>
+</mapper>

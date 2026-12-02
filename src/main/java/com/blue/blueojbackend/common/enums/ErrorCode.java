@@ -1,4 +1,4 @@
-package com.blue.blueojbackend.common;
+package com.blue.blueojbackend.common.enums;
 
 /**
  * 全局业务错误码。

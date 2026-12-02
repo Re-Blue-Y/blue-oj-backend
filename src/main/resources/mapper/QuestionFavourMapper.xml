@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.blue.blueojbackend.mapper.QuestionFavourMapper">
+<!--    原子增加收藏数量-->
+    <update id="increaseQuestinFavourNum">
+        update question
+        set favourNum=favourNum+1
+        where id=#{questionId}
+    </update>
+<!--    原子扣减题目收藏数量  -->
+    <update id="decreaseQuestionFavourNum">
+        update question set favourNum=favourNum-1
+        where id=#{questionId}
+        and favourNum>0
+    </update>
+</mapper>

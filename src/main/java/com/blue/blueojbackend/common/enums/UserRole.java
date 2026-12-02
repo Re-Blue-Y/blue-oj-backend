@@ -1,4 +1,4 @@
-package com.blue.blueojbackend.common;
+package com.blue.blueojbackend.common.enums;
 
 public enum UserRole {
     ADMIN(0, "admin"),

@@ -1,5 +1,6 @@
 package com.blue.blueojbackend.common;
 
+import com.blue.blueojbackend.common.enums.ErrorCode;
 import lombok.Data;
 
 import java.io.Serializable;

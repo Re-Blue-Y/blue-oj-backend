@@ -1,7 +1,7 @@
 package com.blue.blueojbackend.exception;
 
 import com.blue.blueojbackend.common.BaseResponse;
-import com.blue.blueojbackend.common.ErrorCode;
+import com.blue.blueojbackend.common.enums.ErrorCode;
 import com.blue.blueojbackend.common.ResultUtils;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;

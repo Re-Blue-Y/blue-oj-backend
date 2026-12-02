@@ -5,7 +5,7 @@ import com.blue.blueojbackend.auth.JwtService;
 import com.blue.blueojbackend.auth.LoginUser;
 import com.blue.blueojbackend.auth.TokenBlacklistService;
 import com.blue.blueojbackend.auth.UserContext;
-import com.blue.blueojbackend.common.ErrorCode;
+import com.blue.blueojbackend.common.enums.ErrorCode;
 import com.blue.blueojbackend.exception.BusinessException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

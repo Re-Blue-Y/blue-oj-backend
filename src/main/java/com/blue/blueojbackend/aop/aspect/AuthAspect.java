@@ -1,17 +1,14 @@
 package com.blue.blueojbackend.aop.aspect;
 
-import com.blue.blueojbackend.aop.annotation.RequiredUserLogin;
 import com.blue.blueojbackend.auth.LoginUser;
 import com.blue.blueojbackend.auth.UserContext;
-import com.blue.blueojbackend.common.ErrorCode;
-import com.blue.blueojbackend.common.UserRole;
+import com.blue.blueojbackend.common.enums.ErrorCode;
+import com.blue.blueojbackend.common.enums.UserRole;
 import com.blue.blueojbackend.exception.BusinessException;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.stereotype.Component;
-
-import java.sql.BatchUpdateException;
 
 @Aspect
 @Component

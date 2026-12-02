@@ -1,6 +1,6 @@
 package com.blue.blueojbackend.auth;
 
-import com.blue.blueojbackend.common.ErrorCode;
+import com.blue.blueojbackend.common.enums.ErrorCode;
 import com.blue.blueojbackend.config.JwtProperties;
 import com.blue.blueojbackend.exception.BusinessException;
 import com.nimbusds.jose.JOSEException;
