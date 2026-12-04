@@ -6,6 +6,8 @@ import com.blue.blueojbackend.auth.LoginUser;
 import com.blue.blueojbackend.auth.UserContext;
 import com.blue.blueojbackend.exception.BusinessException;
 import com.blue.blueojbackend.utils.PasswordUtils;
+import org.apache.rocketmq.client.apis.ClientConfiguration;
+import org.apache.rocketmq.client.apis.ClientServiceProvider;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -25,7 +27,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest(properties = "springdoc.api-docs.enabled=true")
+@SpringBootTest(properties = {
+        "springdoc.api-docs.enabled=true",
+        "app.rocketmq.endpoints=127.0.0.1:18081",
+        "app.rocketmq.tls-enabled=false",
+        "app.rocketmq.access-key=",
+        "app.rocketmq.secret-key="
+})
 @ActiveProfiles("test")
 @AutoConfigureMockMvc
 class BlueOjBackendApplicationTests {
@@ -42,8 +50,18 @@ class BlueOjBackendApplicationTests {
     @Autowired
     private JwtService jwtService;
 
+    @Autowired
+    private ClientConfiguration rocketMqClientConfiguration;
+
+    @Autowired
+    private ClientServiceProvider rocketMqClientServiceProvider;
+
     @Test
-    void contextLoads() {
+    void rocketMqClientLoadsWithConfiguredEndpoint() {
+        assertThat(rocketMqClientServiceProvider).isNotNull();
+        assertThat(rocketMqClientConfiguration.getEndpoints()).isEqualTo("127.0.0.1:18081");
+        assertThat(rocketMqClientConfiguration.isSslEnabled()).isFalse();
+        assertThat(rocketMqClientConfiguration.getCredentialsProvider()).isEmpty();
     }
 
     @Test

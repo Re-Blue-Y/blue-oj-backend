@@ -32,6 +32,7 @@
         <mybatis-plus.version>3.5.18</mybatis-plus.version>
         <nimbus-jose-jwt.version>10.10</nimbus-jose-jwt.version>
         <springdoc.version>3.2.1</springdoc.version>
+        <rocketmq-client-java.version>5.2.2</rocketmq-client-java.version>
     </properties>
     <dependencies>
         <dependency>
@@ -39,8 +40,9 @@
             <artifactId>spring-boot-starter-data-redis</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-rabbitmq</artifactId>
+            <groupId>org.apache.rocketmq</groupId>
+            <artifactId>rocketmq-client-java</artifactId>
+            <version>${rocketmq-client-java.version}</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -98,11 +100,6 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis-test</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-rabbitmq-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

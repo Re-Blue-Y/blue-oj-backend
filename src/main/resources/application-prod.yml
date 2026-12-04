@@ -13,13 +13,6 @@ spring:
       password: ${REDIS_PASSWORD:}
       timeout: 5s
 
-  rabbitmq:
-    host: ${RABBITMQ_HOST}
-    port: ${RABBITMQ_PORT:5672}
-    username: ${RABBITMQ_USERNAME}
-    password: ${RABBITMQ_PASSWORD}
-    virtual-host: ${RABBITMQ_VIRTUAL_HOST:/}
-
 springdoc:
   api-docs:
     enabled: false
@@ -27,6 +20,8 @@ springdoc:
     enabled: false
 
 app:
+  rocketmq:
+    endpoints: "${ROCKETMQ_ENDPOINTS}"
   cors:
     allowed-origins:
       - ${FRONTEND_ORIGIN}

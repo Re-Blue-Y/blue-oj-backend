@@ -5,36 +5,20 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.blue.blueojbackend.auth.UserContext;
-import com.blue.blueojbackend.common.enums.ErrorCode;
-import com.blue.blueojbackend.common.enums.QuestionDifficulty;
-import com.blue.blueojbackend.common.enums.QuestionStatus;
-import com.blue.blueojbackend.common.enums.QuestionTagStatus;
+import com.blue.blueojbackend.common.enums.*;
 import com.blue.blueojbackend.constant.CommonConstant;
 import com.blue.blueojbackend.constant.PageParamConstant;
-import com.blue.blueojbackend.domain.dto.JudgeCaseRequest;
-import com.blue.blueojbackend.domain.dto.JudgeConfigRequest;
-import com.blue.blueojbackend.domain.dto.QuestionPageRequest;
-import com.blue.blueojbackend.domain.dto.QuestionRequest;
-import com.blue.blueojbackend.domain.dto.QuestionStatusUpdateRequest;
-import com.blue.blueojbackend.domain.dto.QuestionUpdateRequest;
-import com.blue.blueojbackend.domain.entity.Question;
-import com.blue.blueojbackend.domain.entity.QuestionCase;
-import com.blue.blueojbackend.domain.entity.QuestionSolution;
-import com.blue.blueojbackend.domain.entity.QuestionTag;
-import com.blue.blueojbackend.domain.entity.QuestionTagRelation;
-import com.blue.blueojbackend.domain.entity.User;
+import com.blue.blueojbackend.domain.dto.*;
+import com.blue.blueojbackend.domain.entity.*;
 import com.blue.blueojbackend.domain.vo.*;
 import com.blue.blueojbackend.exception.BusinessException;
 import com.blue.blueojbackend.exception.ThrowUtils;
 import com.blue.blueojbackend.mapper.QuestionMapper;
 import com.blue.blueojbackend.mapper.QuestionTagRelationMapper;
 import com.blue.blueojbackend.mapper.UserMapper;
-import com.blue.blueojbackend.service.QuestionCaseService;
-import com.blue.blueojbackend.service.QuestionService;
-import com.blue.blueojbackend.service.QuestionSolutionService;
-import com.blue.blueojbackend.service.QuestionTagRelationService;
-import com.blue.blueojbackend.service.QuestionTagService;
+import com.blue.blueojbackend.service.*;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -47,6 +31,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
+@Slf4j
 @RequiredArgsConstructor
 public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> implements QuestionService {
     private final QuestionTagService questionTagService;
@@ -174,7 +159,6 @@ public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> i
         long pageSize = questionPageRequest.getPageSize();
         this.validPageParam(current, pageSize);
 
-        // 用户端只能看到已发布题目：状态条件写死在服务端，不读取请求里的 status
         LambdaQueryWrapper<Question> wrapper = new LambdaQueryWrapper<Question>()
                 .eq(Question::getStatus, QuestionStatus.PUBLISHED.getCode())
                 .eq(questionPageRequest.getDifficulty() != null,
@@ -182,11 +166,8 @@ public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> i
                 .like(StringUtils.hasText(questionPageRequest.getTitle()),
                         Question::getTitle, trim(questionPageRequest.getTitle()));
 
-        // 标签过滤必须下推到 SQL：在内存里过滤会让当前页条数和 total 都失真
         List<String> tagNames = this.normalizeTagNames(questionPageRequest.getTags());
         if (CollectionUtils.isEmpty(tagNames) && !CollectionUtils.isEmpty(questionPageRequest.getTags())) {
-            // 传了标签但一个都不存在/已停用：直接返回空页，
-            // 不能把条件丢掉，否则会退化成「用一个不存在的标签查出全部已发布题目」
             return new PageResultVO<>(current, pageSize, 0L, List.of());
         }
         if (!tagNames.isEmpty()) {
@@ -229,7 +210,6 @@ public class QuestionServiceImpl extends ServiceImpl<QuestionMapper, Question> i
                 ErrorCode.NOT_FOUND_ERROR,
                 "题目不存在或未发布"
         );
-        //标签来自数据库本身，直接去重即可，不需要逐条校验标签是否存在
         List<String> allTagNamesOfOneQuestion = questionTagService.getAllTagNamesOfOneQuestion(questionId).stream()
                 .filter(StringUtils::hasText)
                 .distinct()

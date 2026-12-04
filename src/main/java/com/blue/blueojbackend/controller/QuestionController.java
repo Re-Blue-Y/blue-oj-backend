@@ -3,18 +3,11 @@ package com.blue.blueojbackend.controller;
 import com.blue.blueojbackend.aop.annotation.RequiredAdmin;
 import com.blue.blueojbackend.aop.annotation.RequiredUserLogin;
 import com.blue.blueojbackend.common.BaseResponse;
-import com.blue.blueojbackend.common.PageRequest;
 import com.blue.blueojbackend.common.ResultUtils;
-import com.blue.blueojbackend.domain.dto.QuestionPageRequest;
-import com.blue.blueojbackend.domain.dto.QuestionRequest;
-import com.blue.blueojbackend.domain.dto.QuestionStatusUpdateRequest;
-import com.blue.blueojbackend.domain.dto.QuestionUpdateRequest;
-import com.blue.blueojbackend.domain.entity.Question;
-import com.blue.blueojbackend.domain.vo.PageResultVO;
-import com.blue.blueojbackend.domain.vo.QuestionAdminVO;
-import com.blue.blueojbackend.domain.vo.QuestionInfoVO;
-import com.blue.blueojbackend.domain.vo.QuestionVO;
+import com.blue.blueojbackend.domain.dto.*;
+import com.blue.blueojbackend.domain.vo.*;
 import com.blue.blueojbackend.service.QuestionService;
+import com.blue.blueojbackend.service.QuestionSubmitService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
@@ -28,8 +21,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.xml.transform.Result;
-
 @RestController
 @Validated
 @RequestMapping("/question")
@@ -37,6 +28,7 @@ import javax.xml.transform.Result;
 @Slf4j
 public class QuestionController {
     private final QuestionService questionService;
+    private final QuestionSubmitService questionSubmitService;
 
     /**
      * 更新题目信息
@@ -160,6 +152,26 @@ public class QuestionController {
     public BaseResponse<QuestionInfoVO> getPublishedQuestionInfo(@PathVariable @Positive Long questionId) {
         QuestionInfoVO publishedQuestionInfo = questionService.getPublishedQuestionInfo(questionId);
         return ResultUtils.success(publishedQuestionInfo);
+    }
+
+    /**
+     * 用户提交一道题目的代码
+     */
+    @PostMapping("/question_submit/do")
+    @RequiredUserLogin
+    public BaseResponse<Long> submitQuestion(@RequestBody @Valid QuestionSubmitRequest questionSubmitRequest) {
+        Long submitId = questionSubmitService.submitQuestion(questionSubmitRequest);
+        return ResultUtils.success(submitId);
+    }
+
+    /**
+     * 分页查询所有用户提交的情况
+     */
+    @PostMapping("/question_submit/list/page")
+    @RequiredUserLogin
+    public BaseResponse<PageResultVO<QuestionSubmitVO>> getQuestionSubmitCondition(
+            @RequestBody @Valid QuestionSubmitPageRequest questionSubmitPageRequest) {
+        return ResultUtils.success(questionSubmitService.pageQuestionSubmits(questionSubmitPageRequest));
     }
 
 }

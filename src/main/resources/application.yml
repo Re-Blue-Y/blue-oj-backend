@@ -51,6 +51,11 @@ springdoc:
   packages-to-scan: com.blue.blueojbackend.controller
 
 app:
+  rocketmq:
+    endpoints: "${ROCKETMQ_ENDPOINTS:localhost:8081}"
+    tls-enabled: ${ROCKETMQ_TLS_ENABLED:true}
+    access-key: "${ROCKETMQ_ACCESS_KEY:}"
+    secret-key: "${ROCKETMQ_SECRET_KEY:}"
   jwt:
     issuer: blue-oj
     audience: blue-oj-api
