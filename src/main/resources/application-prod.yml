@@ -20,8 +20,6 @@ springdoc:
     enabled: false
 
 app:
-  rocketmq:
-    endpoints: "${ROCKETMQ_ENDPOINTS}"
   cors:
     allowed-origins:
       - ${FRONTEND_ORIGIN}

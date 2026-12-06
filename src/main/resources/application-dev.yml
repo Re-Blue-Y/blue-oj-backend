@@ -13,10 +13,6 @@ spring:
       password: ${REDIS_PASSWORD:}
       timeout: 5s
 
-app:
-  rocketmq:
-    tls-enabled: ${ROCKETMQ_TLS_ENABLED:false}
-
 logging:
   level:
     com.blue.blueojbackend.mapper: debug

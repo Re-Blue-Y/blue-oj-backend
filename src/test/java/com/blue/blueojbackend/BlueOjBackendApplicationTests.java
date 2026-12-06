@@ -6,8 +6,6 @@ import com.blue.blueojbackend.auth.LoginUser;
 import com.blue.blueojbackend.auth.UserContext;
 import com.blue.blueojbackend.exception.BusinessException;
 import com.blue.blueojbackend.utils.PasswordUtils;
-import org.apache.rocketmq.client.apis.ClientConfiguration;
-import org.apache.rocketmq.client.apis.ClientServiceProvider;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,13 +25,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@SpringBootTest(properties = {
-        "springdoc.api-docs.enabled=true",
-        "app.rocketmq.endpoints=127.0.0.1:18081",
-        "app.rocketmq.tls-enabled=false",
-        "app.rocketmq.access-key=",
-        "app.rocketmq.secret-key="
-})
+@SpringBootTest(properties = "springdoc.api-docs.enabled=true")
 @ActiveProfiles("test")
 @AutoConfigureMockMvc
 class BlueOjBackendApplicationTests {
@@ -50,18 +42,8 @@ class BlueOjBackendApplicationTests {
     @Autowired
     private JwtService jwtService;
 
-    @Autowired
-    private ClientConfiguration rocketMqClientConfiguration;
-
-    @Autowired
-    private ClientServiceProvider rocketMqClientServiceProvider;
-
     @Test
-    void rocketMqClientLoadsWithConfiguredEndpoint() {
-        assertThat(rocketMqClientServiceProvider).isNotNull();
-        assertThat(rocketMqClientConfiguration.getEndpoints()).isEqualTo("127.0.0.1:18081");
-        assertThat(rocketMqClientConfiguration.isSslEnabled()).isFalse();
-        assertThat(rocketMqClientConfiguration.getCredentialsProvider()).isEmpty();
+    void contextLoads() {
     }
 
     @Test
@@ -100,8 +82,9 @@ class BlueOjBackendApplicationTests {
         assertThat(loginUser.expiresAt()).isEqualTo(issuedToken.expiresAt());
 
         String token = issuedToken.value();
-        char replacement = token.charAt(token.length() - 1) == 'a' ? 'b' : 'a';
-        String tamperedToken = token.substring(0, token.length() - 1) + replacement;
+        int signatureStart = token.lastIndexOf('.') + 1;
+        char replacement = token.charAt(signatureStart) == 'A' ? 'B' : 'A';
+        String tamperedToken = token.substring(0, signatureStart) + replacement + token.substring(signatureStart + 1);
         assertThatThrownBy(() -> jwtService.parseAndValidate(tamperedToken))
                 .isInstanceOf(BusinessException.class);
     }

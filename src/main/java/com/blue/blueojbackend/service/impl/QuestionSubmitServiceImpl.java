@@ -16,6 +16,7 @@ import com.blue.blueojbackend.domain.dto.QuestionSubmitRequest;
 import com.blue.blueojbackend.domain.entity.Question;
 import com.blue.blueojbackend.domain.entity.QuestionSubmit;
 import com.blue.blueojbackend.domain.entity.User;
+import com.blue.blueojbackend.domain.event.SubmitCreatedEvent;
 import com.blue.blueojbackend.domain.vo.PageResultVO;
 import com.blue.blueojbackend.domain.vo.QuestionSubmitVO;
 import com.blue.blueojbackend.domain.vo.UserVO;
@@ -27,6 +28,7 @@ import com.blue.blueojbackend.mapper.UserMapper;
 import com.blue.blueojbackend.service.QuestionSubmitService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -44,6 +46,7 @@ public class QuestionSubmitServiceImpl extends ServiceImpl<QuestionSubmitMapper,
 
     private final QuestionMapper questionMapper;
     private final UserMapper userMapper;
+    private final ApplicationEventPublisher eventPublisher;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -73,7 +76,9 @@ public class QuestionSubmitServiceImpl extends ServiceImpl<QuestionSubmitMapper,
                 ErrorCode.SYSTEM_ERROR, "创建提交记录失败");
         ThrowUtils.throwIf(!questionMapper.incrementQuestionSubmitCount(question.getId()),
                 ErrorCode.SYSTEM_ERROR, "更新题目提交次数失败");
-        return submit.getId();
+        Long submitId = submit.getId();
+        eventPublisher.publishEvent(new SubmitCreatedEvent(submitId));
+        return submitId;
     }
 
     @Override
